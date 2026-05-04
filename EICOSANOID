@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BCM 227 — Lipid Metabolism Master Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+  :root {
+    --bg: #0a0e1a;
+    --card: #111827;
+    --card2: #1a2235;
+    --border: #1e2d45;
+    --accent1: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #7c3aed;
+    --accent4: #10b981;
+    --accent5: #f59e0b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --highlight: #ff6b35;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0a0e1a 0%, #0f172a 50%, #0a0e1a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 24px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .badge {
+    background: linear-gradient(135deg, var(--accent3), #4f46e5);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .subtitle {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* NAV TABS */
+  .nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 16px 24px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 10px 10px 0 0;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+  }
+  .nav-btn:hover { color: var(--text); background: var(--card); }
+  .nav-btn.active {
+    background: var(--card);
+    color: var(--accent1);
+    border-bottom: 2px solid var(--accent1);
+  }
+
+  /* MAIN */
+  .main { padding: 24px; max-width: 900px; margin: 0 auto; }
+
+  /* SECTIONS */
+  .section { display: none; animation: fadeIn 0.4s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* HERO CARD */
+  .hero-card {
+    background: linear-gradient(135deg, #0f1f3d 0%, #1a1040 100%);
+    border: 1px solid #1e3a5f;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .hero-sub { font-size: 0.88rem; color: #94a3b8; line-height: 1.6; }
+
+  /* TOPIC CARDS */
+  .topic-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+  @media (max-width: 600px) { .topic-grid { grid-template-columns: 1fr; } }
+
+  .topic-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .topic-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .topic-card.blue::after { background: linear-gradient(90deg, var(--accent1), #0284c7); }
+  .topic-card.orange::after { background: linear-gradient(90deg, var(--accent2), #ef4444); }
+  .topic-card.purple::after { background: linear-gradient(90deg, var(--accent3), #8b5cf6); }
+  .topic-card.green::after { background: linear-gradient(90deg, var(--accent4), #059669); }
+  .topic-card.yellow::after { background: linear-gradient(90deg, var(--accent5), #d97706); }
+  .topic-card.pink::after { background: linear-gradient(90deg, #ec4899, #db2777); }
+
+  .topic-card:hover { transform: translateY(-3px); border-color: #2e4a6e; background: var(--card2); }
+  .topic-icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .topic-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+  .topic-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+  .topic-count { font-size: 0.7rem; color: var(--accent1); font-weight: 600; margin-top: 10px; }
+
+  /* CONTENT BLOCKS */
+  .content-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+  .block-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tag-high { background: rgba(239,68,68,0.2); color: #f87171; }
+  .tag-med { background: rgba(245,158,11,0.2); color: #fbbf24; }
+  .tag-know { background: rgba(16,185,129,0.2); color: #34d399; }
+
+  /* ANALOGY BOX */
+  .analogy-box {
+    background: linear-gradient(135deg, rgba(124,58,237,0.12), rgba(79,70,229,0.08));
+    border: 1px solid rgba(124,58,237,0.3);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  .analogy-box .analogy-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #a78bfa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  /* HIGHLIGHT BOX */
+  .highlight-box {
+    background: rgba(255,107,53,0.08);
+    border-left: 3px solid var(--accent2);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  .highlight-box strong { color: var(--accent2); }
+
+  /* INFO ROWS */
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .dot-blue { background: var(--accent1); }
+  .dot-orange { background: var(--accent2); }
+  .dot-green { background: var(--accent4); }
+  .dot-yellow { background: var(--accent5); }
+  .dot-purple { background: var(--accent3); }
+  .dot-pink { background: #ec4899; }
+
+  /* COMPARISON TABLE */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .compare-table th {
+    background: var(--card2);
+    padding: 10px 14px;
+    text-align: left;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent1);
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .compare-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .compare-table .label-col { font-weight: 600; color: var(--accent5); width: 160px; }
+
+  /* PATHWAY STEPS */
+  .pathway { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: flex;
+    gap: 16px;
+    position: relative;
+  }
+  .step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    width: 36px;
+  }
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    z-index: 1;
+  }
+  .step-line {
+    width: 2px;
+    flex: 1;
+    min-height: 20px;
+    background: var(--border);
+    margin: 0 auto;
+  }
+  .step:last-child .step-line { display: none; }
+  .step-content {
+    padding: 4px 0 20px;
+    flex: 1;
+  }
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-bottom: 4px;
+  }
+  .step-detail { font-size: 0.8rem; color: #94a3b8; line-height: 1.5; }
+  .enzyme-pill {
+    display: inline-block;
+    background: rgba(0,212,255,0.12);
+    color: var(--accent1);
+    border: 1px solid rgba(0,212,255,0.25);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    margin: 2px 2px 0 0;
+  }
+
+  /* ACCORDION */
+  .accordion { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+  .accordion-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 18px;
+    cursor: pointer;
+    background: var(--card);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+    user-select: none;
+  }
+  .accordion-header:hover { background: var(--card2); }
+  .accordion-arrow { transition: transform 0.3s; font-size: 0.75rem; color: var(--muted); }
+  .accordion.open .accordion-arrow { transform: rotate(180deg); }
+  .accordion-body {
+    display: none;
+    padding: 16px 18px;
+    background: var(--card2);
+    border-top: 1px solid var(--border);
+    font-size: 0.84rem;
+    line-height: 1.7;
+  }
+  .accordion.open .accordion-body { display: block; }
+
+  /* QUIZ */
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .quiz-q {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.4;
+  }
+  .quiz-q .qnum {
+    display: inline-block;
+    background: var(--accent2);
+    color: white;
+    border-radius: 6px;
+    padding: 1px 8px;
+    font-size: 0.7rem;
+    margin-right: 8px;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; }
+  .quiz-opt {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 14px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    transition: all 0.2s;
+    text-align: left;
+    color: var(--text);
+    width: 100%;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent1); background: rgba(0,212,255,0.06); }
+  .quiz-opt.correct { background: rgba(16,185,129,0.15); border-color: var(--accent4); color: #34d399; }
+  .quiz-opt.wrong { background: rgba(239,68,68,0.12); border-color: #ef4444; color: #f87171; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-explanation {
+    display: none;
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: rgba(0,212,255,0.06);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 8px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: #bfdbfe;
+  }
+  .quiz-score {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    padding: 16px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-top: 8px;
+    display: none;
+  }
+
+  /* FLASHCARDS */
+  .flashcard-wrap { perspective: 1000px; margin-bottom: 16px; }
+  .flashcard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 28px;
+    min-height: 180px;
+    cursor: pointer;
+    text-align: center;
+    position: relative;
+    transition: box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .flashcard:hover { box-shadow: 0 0 0 1px var(--accent1), 0 4px 20px rgba(0,212,255,0.1); }
+  .card-side { width: 100%; }
+  .card-back { display: none; }
+  .flashcard.flipped .card-front { display: none; }
+  .flashcard.flipped .card-back { display: block; }
+  .card-front .fc-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+  .card-front .fc-q { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
+  .card-back .fc-a { font-size: 0.9rem; line-height: 1.7; color: var(--accent1); }
+  .card-hint { font-size: 0.72rem; color: var(--muted); margin-top: 16px; }
+  .fc-controls { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+  .fc-btn {
+    padding: 8px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .fc-btn:hover { background: var(--card2); }
+  .fc-btn.primary { background: var(--accent1); color: #000; border-color: var(--accent1); }
+  .fc-progress { text-align: center; font-size: 0.78rem; color: var(--muted); margin-bottom: 12px; }
+
+  /* HIGH YIELD BANNER */
+  .hy-banner {
+    background: linear-gradient(135deg, rgba(239,68,68,0.15), rgba(220,38,38,0.08));
+    border: 1px solid rgba(239,68,68,0.3);
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+  }
+  .hy-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #f87171;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hy-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .hy-list li {
+    font-size: 0.83rem;
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+    color: #e2e8f0;
+  }
+  .hy-list li::before { content: '→'; position: absolute; left: 0; color: #f87171; font-weight: 700; }
+
+  /* DRUG TABLE */
+  .drug-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .drug-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .drug-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--accent1); }
+  .drug-mech { font-size: 0.78rem; color: var(--muted); margin-top: 3px; line-height: 1.5; }
+  .drug-use { font-size: 0.78rem; color: var(--accent4); margin-top: 5px; }
+
+  em { color: var(--accent5); font-style: normal; font-weight: 500; }
+  strong { color: var(--text); }
+  .accent { color: var(--accent1); font-weight: 600; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div class="logo">BCM 227 — Lipid Metabolism</div>
+      <div class="subtitle">First CA Complete Study Guide · Tap any section to explore</div>
+    </div>
+    <span class="badge">🔥 Exam Ready</span>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showSection('home')">🏠 Home</button>
+  <button class="nav-btn" onclick="showSection('efa')">🧬 EFAs & PUFAs</button>
+  <button class="nav-btn" onclick="showSection('eicosanoids')">⚗️ Eicosanoids</button>
+  <button class="nav-btn" onclick="showSection('ketosis')">🔥 Ketosis</button>
+  <button class="nav-btn" onclick="showSection('lipsynth')">🏗️ Lipid Synthesis</button>
+  <button class="nav-btn" onclick="showSection('pem')">🍽️ PEM</button>
+  <button class="nav-btn" onclick="showSection('obesity')">⚖️ Obesity</button>
+  <button class="nav-btn" onclick="showSection('drugs')">💊 Drugs</button>
+  <button class="nav-btn" onclick="showSection('quiz')">🎯 Quiz</button>
+  <button class="nav-btn" onclick="showSection('flashcards')">🃏 Flashcards</button>
+</div>
+
+<div class="main">
+
+<!-- HOME -->
+<div class="section active" id="home">
+  <div class="hero-card">
+    <div class="hero-title">Your Complete CA Survival Guide 🚀</div>
+    <div class="hero-sub">All topics compiled, simplified, and exam-optimised. Tap any card below or use the navigation above. Every section includes analogies, high-yield points, and clinical connections.</div>
+  </div>
+
+  <div class="topic-grid">
+    <div class="topic-card blue" onclick="showSection('efa')">
+      <div class="topic-icon">🧬</div>
+      <div class="topic-name">Essential Fatty Acids & PUFAs</div>
+      <div class="topic-desc">Omega-3 vs Omega-6, why they're essential, deficiency signs</div>
+      <div class="topic-count">5 key points</div>
+    </div>
+    <div class="topic-card orange" onclick="showSection('eicosanoids')">
+      <div class="topic-icon">⚗️</div>
+      <div class="topic-name">Eicosanoids</div>
+      <div class="topic-desc">Prostaglandins, thromboxanes, leukotrienes, pathways & drugs</div>
+      <div class="topic-count">8 key points</div>
+    </div>
+    <div class="topic-card purple" onclick="showSection('ketosis')">
+      <div class="topic-icon">🔥</div>
+      <div class="topic-name">Ketosis & Ketone Bodies</div>
+      <div class="topic-desc">Ketogenesis pathway, antiketogenic mechanisms, DKA</div>
+      <div class="topic-count">10 key points</div>
+    </div>
+    <div class="topic-card green" onclick="showSection('lipsynth')">
+      <div class="topic-icon">🏗️</div>
+      <div class="topic-name">Lipid Biosynthesis</div>
+      <div class="topic-desc">Fatty acid synthesis, cholesterol synthesis, regulation</div>
+      <div class="topic-count">7 key points</div>
+    </div>
+    <div class="topic-card yellow" onclick="showSection('pem')">
+      <div class="topic-icon">🍽️</div>
+      <div class="topic-name">PEM: Marasmus vs Kwashiorkor</div>
+      <div class="topic-desc">Causes, features, biochemical changes, differentiation</div>
+      <div class="topic-count">6 key points</div>
+    </div>
+    <div class="topic-card pink" onclick="showSection('obesity')">
+      <div class="topic-icon">⚖️</div>
+      <div class="topic-name">Obesity</div>
+      <div class="topic-desc">Types, causes, metabolic changes, leptin, adiponectin</div>
+      <div class="topic-count">8 key points</div>
+    </div>
+  </div>
+
+  <div class="hy-banner">
+    <div class="hy-title">🚨 Top 12 High-Yield Points for Your CA</div>
+    <ul class="hy-list">
+      <li>Humans lack <em>Δ12 and Δ15 desaturases</em> → Linoleic & ALA are essential fatty acids</li>
+      <li><em>Triene:tetraene ratio > 0.2</em> = EFA deficiency (Mead acid rises)</li>
+      <li>Eicosanoids are derived from <em>20-carbon PUFAs</em>, mainly arachidonic acid (AA)</li>
+      <li><em>Aspirin blocks COX</em>; Corticosteroids block Phospholipase A₂ (higher up)</li>
+      <li>TXA₂ = platelet aggregation + vasoconstriction; PGI₂ = opposes TXA₂</li>
+      <li><em>Acetone only</em> ketone formed NON-enzymatically (spontaneous decarboxylation)</li>
+      <li>β-OH Butyrate is the <em>predominant ketone body</em> in blood/urine</li>
+      <li>Ketogenesis: <em>liver mitochondria only</em>; utilisation: extrahepatic tissues</li>
+      <li><em>HMG-CoA Synthase:</em> mitochondrial = ketogenesis; cytosolic = cholesterol synthesis</li>
+      <li>Kwashiorkor = <em>hypoalbuminaemia + pitting oedema + flag sign</em> in hair</li>
+      <li>Marasmus = <em>total calorie deficiency</em>; Kwashiorkor = <em>protein deficiency</em></li>
+      <li>Leptin ↑ in obesity (resistance); Adiponectin <em>inversely</em> correlated with body fat</li>
+    </ul>
+  </div>
+</div>
+
+<!-- EFA SECTION -->
+<div class="section" id="efa">
+  <div class="content-block">
+    <div class="block-title">What are Essential Fatty Acids? <span class="tag tag-high">MUST KNOW</span></div>
+    <div class="analogy-box">
+      <div class="analogy-label">🧠 Analogy</div>
+      Your body is a bakery that can make most of its own ingredients — flour, sugar, salt. But it CANNOT make yeast or eggs. So you must buy those. Linoleic acid (omega-6) and Alpha-Linolenic acid (omega-3) are your yeast and eggs.
+    </div>
+    <div class="info-row"><div class="info-dot dot-blue"></div><div><strong>Why essential?</strong> We lack <em>Δ12 and Δ15 desaturase enzymes</em> — the molecular scissors needed to insert double bonds at the n-6 and n-3 positions. No enzyme = can't make it = must eat it.</div></div>
+    <div class="info-row"><div class="info-dot dot-blue"></div><div><strong>PUFA = Polyunsaturated Fatty Acid</strong> — has MORE than one double bond. Each double bond creates a "kink" making the molecule fluid (think fish oil vs. butter).</div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>Omega-6 parent:</strong> Linoleic Acid (LA, 18:2n-6) → makes Arachidonic Acid (AA, 20:4n-6) → the master eicosanoid precursor</div></div>
+    <div class="info-row"><div class="info-dot dot-green"></div><div><strong>Omega-3 parent:</strong> Alpha-Linolenic Acid (ALA, 18:3n-3) → makes EPA (20:5n-3) and DHA (22:6n-3)</div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">DHA & EPA — The VIP Derivatives <span class="tag tag-high">HIGH YIELD</span></div>
+    <div class="analogy-box">
+      <div class="analogy-label">🧠 Analogy</div>
+      DHA is the INFRASTRUCTURE of the body — it builds the roads and bridges in your brain and retina. EPA is the FIRE DEPARTMENT — it controls inflammatory fires. You need both.
+    </div>
+    <div class="info-row"><div class="info-dot dot-blue"></div><div><em>DHA (22:6n-3):</em> Dominates the retina (rhodopsin regeneration → converts light to images) and neuronal membranes. Critical for fetal brain development. Boosts acetylcholine → better memory & learning.</div></div>
+    <div class="info-row"><div class="info-dot dot-green"></div><div><em>EPA (20:5n-3):</em> Produces anti-inflammatory eicosanoids. Counters AA's pro-inflammatory products. Lowers triglycerides and cardiovascular risk.</div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>Omega-3 Index:</strong> EPA+DHA in RBC membranes as % of total fats. <em>>8% = low CV risk; 4–8% = intermediate; &lt;4% = HIGH RISK</em></div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">EFA Deficiency <span class="tag tag-high">EXAM FAVOURITE</span></div>
+    <div class="highlight-box"><strong>Key diagnostic marker: Triene:Tetraene (Mead acid:AA) ratio > 0.2</strong><br>When omega-3 and omega-6 are depleted, the body uses omega-9 to make Mead acid. This ratio rising is the biochemical alarm.</div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>Signs:</strong> Dry scaly rash, poor wound healing, stunted growth (children), increased infections</div></div>
+    <div class="info-row"><div class="info-dot dot-purple"></div><div><strong>Develops in 7–10 days</strong> in patients on fat-free TPN (high insulin from glucose drip inhibits adipose FFA release)</div></div>
+    <div class="info-row"><div class="info-dot dot-yellow"></div><div><strong>Also seen in:</strong> Cystic fibrosis, chronic fat malabsorption, protein-energy malnutrition</div></div>
+  </div>
+</div>
+
+<!-- EICOSANOIDS SECTION -->
+<div class="section" id="eicosanoids">
+  <div class="content-block">
+    <div class="block-title">What are Eicosanoids? <span class="tag tag-high">CORE TOPIC</span></div>
+    <div class="analogy-box">
+      <div class="analogy-label">🧠 Analogy</div>
+      Regular hormones (like insulin) are like a radio broadcast — they travel everywhere through the blood. Eicosanoids are like a WhatsApp message — local, targeted, fast, and they self-destruct quickly after delivery.
+    </div>
+    <div class="info-row"><div class="info-dot dot-blue"></div><div><em>"Eicosa"</em> = Greek for 20 → derived from 20-carbon PUFAs, mainly <em>Arachidonic Acid (AA)</em></div></div>
+    <div class="info-row"><div class="info-dot dot-blue"></div><div>Act via <em>G-protein–linked receptors</em> as local hormones (autocrine/paracrine)</div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>Source:</strong> AA released from membrane phospholipids at C2 position by <em>Phospholipase A₂</em></div></div>
+    <div class="info-row"><div class="info-dot dot-green"></div><div><strong>Two main pathways after AA release:</strong> COX pathway → Prostanoids | LOX pathway → Leukotrienes</div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">The Four Classes <span class="tag tag-high">HIGH YIELD</span></div>
+    <table class="compare-table">
+      <tr><th>Class</th><th>Made in</th><th>Main Actions</th><th>Drug Target</th></tr>
+      <tr><td class="label-col">Prostaglandins (PG)</td><td>Most tissues</td><td>Pain, fever, inflammation, uterine contraction, protect gastric mucosa</td><td>NSAIDs, Aspirin</td></tr>
+      <tr><td class="label-col">Thromboxane A₂ (TXA₂)</td><td>Platelets</td><td>Platelet aggregation + vasoconstriction ("clot maker")</td><td>Low-dose Aspirin</td></tr>
+      <tr><td class="label-col">Prostacyclin (PGI₂)</td><td>Blood vessel walls</td><td>OPPOSES TXA₂ — inhibits platelet aggregation, vasodilates</td><td>—</td></tr>
+      <tr><td class="label-col">Leukotrienes (LT)</td><td>WBCs, mast cells, macrophages</td><td>Bronchoconstriction, allergic reactions, mucus secretion</td><td>Montelukast</td></tr>
+    </table>
+    <div class="highlight-box"><strong>EXAM TRAP:</strong> TXA₂ vs PGI₂ are antagonists — TXA₂ promotes clotting; PGI₂ prevents it. This balance is disrupted in atherosclerosis.</div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Clinical Importance of Prostaglandins <span class="tag tag-high">MUST KNOW</span></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>Inflammation:</strong> PGs ↑ capillary permeability → erythema, swelling, oedema, pain. NSAIDs reduce this.</div></div>
+    <div class="info-row"><div class="info-dot dot-purple"></div><div><strong>Fever:</strong> Pyrogens → hypothalamic PG synthesis → fever. <em>Aspirin is antipyretic because it inhibits PG synthesis (COX).</em></div></div>
+    <div class="info-row"><div class="info-dot dot-green"></div><div><strong>Stomach:</strong> PGs INHIBIT HCl secretion and PROMOTE mucus secretion. When NSAIDs block PGs → more acid + less mucus → <em>peptic ulcer risk.</em></div></div>
+    <div class="info-row"><div class="info-dot dot-blue"></div><div><strong>Uterus:</strong> PGs promote uterine contraction in response to oxytocin → used to induce labour, terminate pregnancy.</div></div>
+    <div class="info-row"><div class="info-dot dot-yellow"></div><div><strong>Discovery:</strong> First found in seminal fluid (1930s) → thought to come from prostate gland → hence "prostaglandins."</div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Drug Intervention Points</div>
+    <div class="pathway">
+      <div class="step">
+        <div class="step-left"><div class="step-num" style="background:rgba(16,185,129,0.2);color:#34d399">1</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Membrane Phospholipid</div>
+          <div class="step-detail">AA sits here, esterified at C2 position</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="step-num" style="background:rgba(239,68,68,0.2);color:#f87171">2</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Phospholipase A₂ → Free AA <span class="enzyme-pill">BLOCKED BY CORTICOSTEROIDS</span></div>
+          <div class="step-detail">Steroids act HERE — block the entire eicosanoid cascade at source</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="step-num" style="background:rgba(245,158,11,0.2);color:#fbbf24">3a</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">COX-1 / COX-2 pathway → PGH₂ <span class="enzyme-pill">BLOCKED BY NSAIDs/ASPIRIN</span></div>
+          <div class="step-detail">COX also called Prostaglandin H Synthase. Two isoforms: COX-1 (housekeeping) and COX-2 (inducible/inflammation)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="step-num" style="background:rgba(0,212,255,0.2);color:#00d4ff">3b</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">5-LOX pathway → Leukotrienes <span class="enzyme-pill">BLOCKED BY ZILEUTON</span></div>
+          <div class="step-detail">Formed in leucocytes, mast cells, platelets, macrophages. Leukotriene receptors blocked by Montelukast (used in asthma)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="step-num" style="background:rgba(124,58,237,0.2);color:#a78bfa">4</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">PGH₂ → Prostaglandins, TXA₂, PGI₂</div>
+          <div class="step-detail">Each cell type produces only ONE type of prostanoid</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KETOSIS SECTION -->
+<div class="section" id="ketosis">
+  <div class="content-block">
+    <div class="block-title">The Big Picture <span class="tag tag-high">CORE TOPIC</span></div>
+    <div class="analogy-box">
+      <div class="analogy-label">🧠 Analogy</div>
+      Your body is a hybrid car. Glucose is the electric battery — preferred fuel. When it runs out (starvation/low carbs), the engine switches to fat. Ketone bodies are the exhaust of that switch — useful fuel, but dangerous in excess.
+    </div>
+    <table class="compare-table">
+      <tr><th>Term</th><th>Definition</th><th>Key Number</th></tr>
+      <tr><td class="label-col">Ketonaemia</td><td>Ketones elevated above normal in blood</td><td>Normal &lt;1 mg/100 ml</td></tr>
+      <tr><td class="label-col">Ketonuria</td><td>Ketones spill into urine (exceed renal threshold)</td><td>Normal &lt;1 mg/24 hrs</td></tr>
+      <tr><td class="label-col">Ketosis</td><td>Accumulation in tissues and fluids</td><td>β-OHB in urine >200 mg/day</td></tr>
+      <tr><td class="label-col">Ketoacidosis</td><td>Ketones deplete alkali reserve → pH drops</td><td>FATAL in uncontrolled DM</td></tr>
+    </table>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">The Three Ketone Bodies <span class="tag tag-high">EXAM TRAP</span></div>
+    <div class="info-row"><div class="info-dot dot-blue"></div><div><em>Acetoacetate</em> — First formed, parent molecule. Made via HMG-CoA pathway.</div></div>
+    <div class="info-row"><div class="info-dot dot-green"></div><div><em>β-Hydroxybutyrate (β-OHB)</em> — <strong>Predominant ketone body in blood and urine.</strong> Formed from acetoacetate by β-OH-butyrate dehydrogenase (reversible).</div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><em>Acetone</em> — Formed from acetoacetate by <strong>spontaneous non-enzymatic decarboxylation</strong>. Causes "fruity breath." Very difficult to metabolise — breathed out or excreted in urine.</div></div>
+    <div class="highlight-box"><strong>⚠️ Exam Trap:</strong> β-Hydroxybutyrate is technically NOT a ketone chemically (it's a hydroxy acid) — but it's still called a ketone body! Examiners love this.</div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Ketogenesis Pathway <span class="tag tag-high">MUST KNOW</span></div>
+    <div class="analogy-box">
+      <div class="analogy-label">🧠 Location</div>
+      Ketogenesis occurs ONLY in the liver mitochondria. Think of the liver as the only factory that makes ketones. But it exports them — it doesn't use them itself.
+    </div>
+    <div class="pathway">
+      <div class="step">
+        <div class="step-left"><div class="step-num" style="background:rgba(0,212,255,0.2);color:#00d4ff">1</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">2× Acetyl-CoA → Acetoacetyl-CoA</div>
+          <div class="step-detail"><span class="enzyme-pill">Thiolase</span> Starting material for ketogenesis (also arises directly from β-oxidation)</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="step-num" style="background:rgba(0,212,255,0.2);color:#00d4ff">2</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Acetoacetyl-CoA + Acetyl-CoA → HMG-CoA</div>
+          <div class="step-detail"><span class="enzyme-pill">HMG-CoA Synthase (MITOCHONDRIAL)</span> This is the major pathway</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="step-num" style="background:rgba(0,212,255,0.2);color:#00d4ff">3</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">HMG-CoA → Acetoacetate + Acetyl-CoA</div>
+          <div class="step-detail"><span class="enzyme-pill">HMG-CoA Lyase (MITOCHONDRIAL)</span> Acetoacetate = first ketone body formed. Activity ↑ in fasting.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="step-num" style="background:rgba(245,158,11,0.2);color:#fbbf24">4a</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Acetoacetate → β-OH Butyrate</div>
+          <div class="step-detail"><span class="enzyme-pill">β-OH Butyrate Dehydrogenase</span> Reversible. β-OHB is predominant in blood/urine.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-left"><div class="step-num" style="background:rgba(239,68,68,0.2);color:#f87171">4b</div><div class="step-line"></div></div>
+        <div class="step-content">
+          <div class="step-title">Acetoacetate → Acetone + CO₂</div>
+          <div class="step-detail">SPONTANEOUS — No enzyme needed! Causes fruity breath.</div>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-box"><strong>The Two Pools of HMG-CoA — Most Tested Point:</strong><br>
+    Mitochondrial HMG-CoA Synthase + HMG-CoA Lyase → <em>Ketone Bodies</em><br>
+    Cytosolic HMG-CoA Synthase + HMG-CoA Reductase → <em>Cholesterol</em> (where statins act!)</div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Antiketogenic Mechanisms <span class="tag tag-med">IMPORTANT</span></div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)"><span>1. Esterification to Triglycerides</span><span class="accordion-arrow">▼</span></div>
+      <div class="accordion-body">FFA esterified in liver → can't become ketones. Requires <em>α-Glycerophosphate (α-GP)</em> from carbohydrates. In starvation: low carbs → low α-GP → less esterification → more ketones. Think: carbs are the "anti-ketone insurance."</div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)"><span>2. Role of Oxaloacetate (OAA)</span><span class="accordion-arrow">▼</span></div>
+      <div class="accordion-body">OAA is the TCA cycle's "traffic controller" — it grabs acetyl-CoA and pulls it into the TCA cycle (forms citrate). In starvation, OAA is hijacked for gluconeogenesis → TCA cycle starved → acetyl-CoA overflows → ketone bodies. <em>No OAA = ketones accumulate.</em></div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)"><span>3. Role of Malonyl-CoA (KEY REGULATOR)</span><span class="accordion-arrow">▼</span></div>
+      <div class="accordion-body">Malonyl-CoA inhibits <em>Carnitine Palmitoyl Transferase I (CPT-I)</em> — the enzyme that carries fatty acids into the mitochondria.<br><br><strong>Fed state:</strong> High insulin → active fatty acid synthesis → high Malonyl-CoA → CPT-I inhibited → β-oxidation OFF → no ketones.<br><br><strong>Fasting/DM:</strong> Low insulin → Malonyl-CoA falls → CPT-I unlocked → fatty acids flood mitochondria → β-oxidation → excess acetyl-CoA → ketone bodies.<br><br>Think of Malonyl-CoA as the padlock on the gate to the mitochondria.</div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Brain & Ketone Bodies <span class="tag tag-high">HIGH YIELD NUMBERS</span></div>
+    <div class="info-row"><div class="info-dot dot-green"></div><div>Overnight fast → brain uses ketones for <em>20%</em> of energy needs</div></div>
+    <div class="info-row"><div class="info-dot dot-yellow"></div><div>8-day fast → brain uses ketones for <em>60%</em> of energy needs</div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div>40-day fast → brain uses ketones for <em>80%</em> of energy needs (this is why humans survive prolonged starvation!)</div></div>
+    <div class="info-row"><div class="info-dot dot-blue"></div><div>Oxidative machinery saturates at <em>~70 mg/100ml</em> → any more ketogenesis → frank ketoacidosis</div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Causes of Ketosis</div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>Non-pathological:</strong> Starvation, high fat/low carb diet, severe exercise (post-absorptive), prolonged ether anaesthesia, anterior pituitary extract injection</div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>Pathological:</strong> Uncontrolled DM (most dangerous), some types of alkalosis, pregnancy toxaemia</div></div>
+    <div class="highlight-box"><strong>Ketogenic/Antiketogenic Rule:</strong> F &lt; (2C + ½P). Total fat must not exceed twice carbohydrates plus half of protein. Exceed this ratio → ketones in urine.</div>
+  </div>
+</div>
+
+<!-- LIPID SYNTHESIS SECTION -->
+<div class="section" id="lipsynth">
+  <div class="content-block">
+    <div class="block-title">Fatty Acid Synthesis — Overview <span class="tag tag-high">CORE TOPIC</span></div>
+    <div class="analogy-box">
+      <div class="analogy-label">🧠 Analogy</div>
+      Fatty acid synthesis is beta-oxidation played BACKWARDS — same tune, completely different dance. Different location, different cofactors, different carrier protein.
+    </div>
+    <table class="compare-table">
+      <tr><th>Feature</th><th>β-Oxidation (Breakdown)</th><th>FA Synthesis (Building)</th></tr>
+      <tr><td class="label-col">Location</td><td>Mitochondria</td><td>Cytoplasm (+ ER for elongation)</td></tr>
+      <tr><td class="label-col">Cofactor</td><td>FAD, NAD⁺</td><td>NADPH</td></tr>
+      <tr><td class="label-col">Carrier</td><td>CoA</td><td>ACP (Acyl Carrier Protein)</td></tr>
+      <tr><td class="label-col">Intermediate</td><td>L-form hydroxy acid</td><td>D-form hydroxy acid</td></tr>
+      <tr><td class="label-col">End product</td><td>Acetyl-CoA</td><td>Palmitate (16C)</td></tr>
+      <tr><td class="label-col">Carbon donor</td><td>Releases 2C units</td><td>Malonyl-ACP (adds 2C)</td></tr>
+    </table>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Rate-Limiting Step & Regulation <span class="tag tag-high">EXAM FAVOURITE</span></div>
+    <div class="highlight-box"><strong>Acetyl-CoA Carboxylase (ACC) = ONLY regulated enzyme in FA synthesis</strong><br>Converts Acetyl-CoA → Malonyl-CoA (the committed step)</div>
+    <div class="info-row"><div class="info-dot dot-green"></div><div><strong>ACC is ACTIVATED by:</strong> Citrate (allosteric), Insulin (dephosphorylation via phosphatase)</div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>ACC is INHIBITED by:</strong> Palmitoyl-CoA (product feedback), Glucagon & Epinephrine (phosphorylation via AMP kinase/PKA)</div></div>
+    <div class="info-row"><div class="info-dot dot-blue"></div><div><strong>FAS Complex</strong> = Fatty Acid Synthase — bundles 6 catalytic activities in ONE complex (animals). Active only as a <em>homodimer</em>. Makes palmitate (16C) as endpoint.</div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Cholesterol Biosynthesis — The 5 Steps <span class="tag tag-high">HIGH YIELD</span></div>
+    <div class="analogy-box">
+      <div class="analogy-label">🧠 Analogy</div>
+      Building cholesterol is like constructing a skyscraper from Lego bricks. The bricks are isoprenoid units (5C each). You stack 6 bricks → make a beam (squalene, 30C) → fold and shape it → cholesterol.
+    </div>
+    <div class="pathway">
+      <div class="step"><div class="step-left"><div class="step-num" style="background:rgba(0,212,255,0.2);color:#00d4ff">I</div><div class="step-line"></div></div>
+        <div class="step-content"><div class="step-title">Acetyl-CoA → HMG-CoA → Mevalonate (6C)</div>
+        <div class="step-detail"><span class="enzyme-pill">HMG-CoA Reductase (CYTOSOLIC)</span> ← RATE LIMITING STEP ← WHERE STATINS WORK</div></div>
+      </div>
+      <div class="step"><div class="step-left"><div class="step-num" style="background:rgba(0,212,255,0.2);color:#00d4ff">II</div><div class="step-line"></div></div>
+        <div class="step-content"><div class="step-title">Mevalonate → Isoprenoid Units (5C each)</div>
+        <div class="step-detail">By phosphorylations + CO₂ loss. Isoprenoids = building blocks of the steroid nucleus.</div></div>
+      </div>
+      <div class="step"><div class="step-left"><div class="step-num" style="background:rgba(0,212,255,0.2);color:#00d4ff">III</div><div class="step-line"></div></div>
+        <div class="step-content"><div class="step-title">6 Isoprenoid Units → Squalene (30C)</div><div class="step-detail">A long aliphatic chain</div></div>
+      </div>
+      <div class="step"><div class="step-left"><div class="step-num" style="background:rgba(0,212,255,0.2);color:#00d4ff">IV</div><div class="step-line"></div></div>
+        <div class="step-content"><div class="step-title">Squalene → Lanosterol</div><div class="step-detail">Cyclisation step</div></div>
+      </div>
+      <div class="step"><div class="step-left"><div class="step-num" style="background:rgba(245,158,11,0.2);color:#fbbf24">V</div><div class="step-line"></div></div>
+        <div class="step-content"><div class="step-title">Lanosterol → Cholesterol</div><div class="step-detail">All 27 carbons of cholesterol come from acetyl-CoA</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Cholesterol Synthesis by Tissue <span class="tag tag-med">KNOW THESE</span></div>
+    <table class="compare-table">
+      <tr><th>Tissue</th><th>Efficiency (Liver = 100)</th><th>Note</th></tr>
+      <tr><td class="label-col">Liver</td><td>100</td><td>Major site</td></tr>
+      <tr><td class="label-col">Adult skin</td><td>90</td><td>Second highest</td></tr>
+      <tr><td class="label-col">Small intestine</td><td>60</td><td></td></tr>
+      <tr><td class="label-col">Gonads</td><td>31</td><td></td></tr>
+      <tr><td class="label-col">Adult brain</td><td><strong style="color:#f87171">0</strong></td><td>Cannot synthesise cholesterol!</td></tr>
+      <tr><td class="label-col">Newborn brain</td><td><strong style="color:#34d399">185</strong></td><td>Most efficient of ALL — for myelination</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- PEM SECTION -->
+<div class="section" id="pem">
+  <div class="content-block">
+    <div class="block-title">PEM Overview <span class="tag tag-high">COMPARISON TOPIC</span></div>
+    <div class="analogy-box">
+      <div class="analogy-label">🧠 Analogy</div>
+      Think of Marasmus as a <strong>power outage</strong> (total energy gone — body burns itself). Kwashiorkor is a <strong>protein famine in an otherwise powered city</strong> — there's energy but no building materials, so the city floods and falls apart.
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Marasmus vs Kwashiorkor — Master Comparison <span class="tag tag-high">HIGH YIELD</span></div>
+    <table class="compare-table">
+      <tr><th>Feature</th><th>Marasmus</th><th>Kwashiorkor</th></tr>
+      <tr><td class="label-col">Primary Deficiency</td><td>Total CALORIES (energy)</td><td>PROTEIN (with adequate calories)</td></tr>
+      <tr><td class="label-col">Age</td><td>Infants &lt;1 year</td><td>2nd–3rd year of life (after weaning)</td></tr>
+      <tr><td class="label-col">Appearance</td><td>Grossly emaciated, "little monkey" face</td><td>Bloated/oedematous, looks well-fed</td></tr>
+      <tr><td class="label-col">Oedema</td><td>ABSENT</td><td>PRESENT (pitting, painless — starts in legs)</td></tr>
+      <tr><td class="label-col">Hunger</td><td>Very hungry, cries continuously</td><td>Apathy and anorexia</td></tr>
+      <tr><td class="label-col">Skin</td><td>Thin, wrinkled, attached to bone</td><td>Hyperpigmentation, desquamation, ulceration</td></tr>
+      <tr><td class="label-col">Hair</td><td>Thin, lustreless</td><td>FLAG SIGN — alternating dark/light bands; depigmented</td></tr>
+      <tr><td class="label-col">Subcutaneous fat</td><td>Absent (depleted)</td><td>Some present</td></tr>
+      <tr><td class="label-col">Serum albumin</td><td>Reduced but maintained</td><td>MARKEDLY LOW — key feature</td></tr>
+      <tr><td class="label-col">A:G ratio</td><td>Maintained</td><td>REVERSED</td></tr>
+      <tr><td class="label-col">Fatty liver</td><td>Not common</td><td>May be present</td></tr>
+      <tr><td class="label-col">Hypoglycaemia</td><td>Not constant</td><td>Frequently found</td></tr>
+      <tr><td class="label-col">Potassium</td><td>Not much change</td><td>Marked K⁺ depletion (intracellular)</td></tr>
+      <tr><td class="label-col">Prognosis</td><td>Good with treatment</td><td>Mortality 10–20% even with treatment</td></tr>
+    </table>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Why Does Oedema Occur in Kwashiorkor? <span class="tag tag-high">CLASSIC EXAM Q</span></div>
+    <div class="analogy-box">
+      <div class="analogy-label">🧠 Analogy</div>
+      Albumin in blood is like a sponge that holds water in the vessels. When protein is deficient, there's no albumin (the sponge is gone) → water leaks out of blood vessels into tissues → oedema. This is why Kwashiorkor kids look "puffy" despite being malnourished.
+    </div>
+    <div class="info-row"><div class="info-dot dot-blue"></div><div>Low protein intake → low albumin synthesis → low plasma oncotic pressure → fluid shifts to interstitium → <em>pitting oedema</em></div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div>Kwashiorkor is Latin for "displaced child" — the child displaced from the breast when a new baby is born, and fed only starchy/cereal foods</div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Complications if Untreated</div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div>Permanent stunting of growth</div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div>Hepatic cirrhosis</div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div>Permanent mental retardation, low IQ</div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div>Death</div></div>
+  </div>
+</div>
+
+<!-- OBESITY SECTION -->
+<div class="section" id="obesity">
+  <div class="content-block">
+    <div class="block-title">Defining Obesity <span class="tag tag-know">KNOW</span></div>
+    <div class="info-row"><div class="info-dot dot-blue"></div><div><em>Exogenous obesity:</em> Overeating + inactivity (most common) — calorie intake exceeds expenditure</div></div>
+    <div class="info-row"><div class="info-dot dot-blue"></div><div><em>Endogenous obesity:</em> Due to hormonal/metabolic/hypothalamic factors</div></div>
+    <div class="info-row"><div class="info-dot dot-purple"></div><div><em>Hyperplastic obesity:</em> ↑ in adipocyte NUMBER AND size. Usually begins in childhood. Fat: peripheral + central. HARD to treat — cells remain even after weight loss.</div></div>
+    <div class="info-row"><div class="info-dot dot-purple"></div><div><em>Hypertrophic obesity:</em> ↑ in adipocyte SIZE ONLY (number normal). Adult onset (>20 years). Fat: predominantly central. Better treatment response.</div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Hypothalamic Control of Appetite <span class="tag tag-high">HIGH YIELD</span></div>
+    <div class="analogy-box">
+      <div class="analogy-label">🧠 Analogy</div>
+      The hypothalamus is like a thermostat for eating. It has two opposing switches — a FEEDING centre (lateral) and a SATIETY centre (medial). Destroy the satiety switch → eating never stops → obesity.
+    </div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div>Destroy <em>lateral centres</em> → Aphagia (stops eating completely)</div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div>Destroy <em>medial centres</em> → removes inhibition of lateral feeding areas → Hyperphagia → Obesity</div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Metabolic Changes in Obesity <span class="tag tag-high">HIGH YIELD</span></div>
+    <div class="info-row"><div class="info-dot dot-yellow"></div><div><strong>↑ Triglycerides (TG):</strong> Due to hyperinsulinism — insulin promotes TG synthesis</div></div>
+    <div class="info-row"><div class="info-dot dot-yellow"></div><div><strong>↑ Cholesterol:</strong> Especially in Type IV/V hyperlipoproteinaemia; ↑ cholesterol production rate</div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>↑ Lipoprotein lipase activity</strong> in hypertrophic obesity → more FFA assimilation → more fat deposition</div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>Insulin resistance:</strong> Hyperinsulinaemia → ↓ insulin receptors → less insulin sensitivity → impaired glucose uptake → eventual β-cell exhaustion → Type 2 DM</div></div>
+    <div class="info-row"><div class="info-dot dot-purple"></div><div><strong>Pickwickian Syndrome (Obesity-Hypoventilation Syndrome):</strong> Massive obesity → alveolar hypoventilation → CO₂ retention (↑ PCO₂) → fatigue, somnolence, personality changes, dyspnoea</div></div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Leptin & Adiponectin — The Adipose Hormones <span class="tag tag-high">MODERN TOPIC</span></div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)"><span>🔵 Leptin — The Satiety Signal</span><span class="accordion-arrow">▼</span></div>
+      <div class="accordion-body">
+        <strong>16 kDa protein</strong> produced by adipocytes. Discovered 1994 by Jeffrey Friedman. Gene: ob(lep) on chromosome 7.<br><br>
+        <strong>Action:</strong> Circulates proportional to body fat → enters CNS → acts on receptors in mediobasal hypothalamus → reduces appetite + increases energy expenditure. Downregulates endocannabinoids (appetite stimulators).<br><br>
+        <strong>Receptor:</strong> Ob-Rb is the key signalling isoform → activates STAT-3 → changes gene expression.<br><br>
+        <strong>Leptin Resistance:</strong> Obese people have HIGH leptin but are RESISTANT to it — like Type 2 DM with insulin. The signal is there, but the body doesn't respond. <em>This is why obese people can't just "feel full."</em>
+      </div>
+    </div>
+    <div class="accordion">
+      <div class="accordion-header" onclick="toggleAcc(this)"><span>🟢 Adiponectin — The Protective Hormone</span><span class="accordion-arrow">▼</span></div>
+      <div class="accordion-body">
+        <strong>244 amino acid polypeptide</strong> from adipocytes. Gene: ADIPOQ. Structurally similar to TNF-α in its globular domain.<br><br>
+        <strong>Actions:</strong> ↑ glucose uptake, ↑ β-oxidation, ↑ TG clearance, ↑ insulin sensitivity, protects endothelium (anti-atherosclerosis), promotes weight loss.<br><br>
+        <strong>KEY FACT: Adiponectin levels are INVERSELY proportional to body fat percentage.</strong><br>
+        More fat = less adiponectin = more metabolic disease risk<br><br>
+        Plays protective role against: Type 2 DM, obesity, atherosclerosis, NAFLD.
+      </div>
+    </div>
+  </div>
+
+  <div class="content-block">
+    <div class="block-title">Diseases Associated with Obesity</div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>DM Type II, Hypertension, Atherosclerosis, Angina</strong></div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>Fatty liver (MASLD), Cholelithiasis, Cholecystitis</strong></div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>Gout (hyperuricaemia), Endometrial carcinoma, PCOS</strong></div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>Obstructive sleep apnea, Backache, Flat feet, Hernias</strong></div></div>
+    <div class="info-row"><div class="info-dot dot-orange"></div><div><strong>Skin intertrigo</strong> (fungal infection in skin folds)</div></div>
+  </div>
+</div>
+
+<!-- DRUGS SECTION -->
+<div class="section" id="drugs">
+  <div class="content-block">
+    <div class="block-title">Key Drugs in Lipid Biochemistry <span class="tag tag-high">CLINICAL CONNECTIONS</span></div>
+    <div class="drug-card">
+      <div class="drug-icon">💊</div>
+      <div>
+        <div class="drug-name">Aspirin / NSAIDs</div>
+        <div class="drug-mech">Mechanism: Block COX-1 and COX-2 → reduce PG and TXA₂ synthesis. Aspirin is irreversible (acetylates COX permanently); NSAIDs are reversible.</div>
+        <div class="drug-use">Uses: Pain, fever, inflammation. Low-dose aspirin → specifically inhibits platelet TXA₂ → prevents clotting in MI/stroke</div>
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-icon">💉</div>
+      <div>
+        <div class="drug-name">Corticosteroids (Steroids)</div>
+        <div class="drug-mech">Mechanism: Inhibit Phospholipase A₂ → block release of AA from membrane phospholipids → suppress ALL eicosanoid synthesis (PGs + LTs + TXA₂). Most upstream block.</div>
+        <div class="drug-use">Uses: Severe inflammation, autoimmune diseases, anaphylaxis</div>
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-icon">🫁</div>
+      <div>
+        <div class="drug-name">Montelukast / Zafirlukast</div>
+        <div class="drug-mech">Mechanism: Leukotriene receptor antagonists (block CysLT receptors)</div>
+        <div class="drug-use">Uses: Asthma, allergic rhinitis</div>
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-icon">🫀</div>
+      <div>
+        <div class="drug-name">Statins (e.g. Atorvastatin, Pravastatin)</div>
+        <div class="drug-mech">Mechanism: Block HMG-CoA Reductase (cytosolic) → inhibit mevalonate production → inhibit cholesterol synthesis in the liver.</div>
+        <div class="drug-use">Uses: Hypercholesterolaemia, cardiovascular disease prevention. Note: Statins DON'T affect ketogenesis (different HMG-CoA)</div>
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-icon">🧬</div>
+      <div>
+        <div class="drug-name">Ezetimibe</div>
+        <div class="drug-mech">Mechanism: Inhibits intestinal cholesterol absorption at the brush border</div>
+        <div class="drug-use">Uses: Used with statins in hypercholesterolaemia</div>
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-icon">🌊</div>
+      <div>
+        <div class="drug-name">Fibrates (e.g. Fenofibrate)</div>
+        <div class="drug-mech">Mechanism: Activate PPAR-α → ↑ lipoprotein lipase → ↑ TG clearance; ↑ HDL</div>
+        <div class="drug-use">Uses: Hypertriglyceridaemia, low HDL</div>
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-icon">🐟</div>
+      <div>
+        <div class="drug-name">Omega-3 Supplements (EPA/DHA)</div>
+        <div class="drug-mech">Mechanism: Reduce TG synthesis, produce anti-inflammatory eicosanoids, compete with AA for COX</div>
+        <div class="drug-use">Uses: Hypertriglyceridaemia, cardiovascular risk reduction</div>
+      </div>
+    </div>
+    <div class="drug-card">
+      <div class="drug-icon">💊</div>
+      <div>
+        <div class="drug-name">Insulin (in DKA)</div>
+        <div class="drug-mech">Mechanism: Stimulates ACC → raises Malonyl-CoA → inhibits CPT-I → reduces β-oxidation → reduces ketogenesis. Also promotes lipogenesis.</div>
+        <div class="drug-use">Uses: Diabetic ketoacidosis, Type 1 DM</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ SECTION -->
+<div class="section" id="quiz">
+  <div class="content-block">
+    <div class="block-title">Test Yourself 🎯 <span class="tag tag-high">CA PRACTICE</span></div>
+    <div style="font-size:0.82rem;color:var(--muted);margin-bottom:16px;">Tap an option to answer. Your score updates at the end.</div>
+  </div>
+
+  <div id="quiz-container"></div>
+  <div class="quiz-score" id="quiz-score"></div>
+</div>
+
+<!-- FLASHCARDS -->
+<div class="section" id="flashcards">
+  <div class="content-block">
+    <div class="block-title">Flashcards 🃏 <span class="tag tag-med">TAP TO FLIP</span></div>
+    <div style="font-size:0.82rem;color:var(--muted);margin-bottom:4px;">Tap the card to reveal the answer. Use arrows to navigate.</div>
+  </div>
+  <div class="fc-progress" id="fc-progress">Card 1 of 20</div>
+  <div class="flashcard-wrap">
+    <div class="flashcard" id="flashcard" onclick="flipCard()">
+      <div class="card-side card-front">
+        <div class="fc-label">Question</div>
+        <div class="fc-q" id="fc-question"></div>
+        <div class="card-hint">Tap to reveal answer</div>
+      </div>
+      <div class="card-side card-back">
+        <div class="fc-a" id="fc-answer"></div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-controls">
+    <button class="fc-btn" onclick="prevCard()">← Previous</button>
+    <button class="fc-btn primary" onclick="flipCard()">Flip Card</button>
+    <button class="fc-btn" onclick="nextCard()">Next →</button>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+// NAV
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  btns.forEach(b => { if (b.getAttribute('onclick').includes(id)) b.classList.add('active'); });
+  window.scrollTo(0, 0);
+}
+
+// ACCORDION
+function toggleAcc(header) {
+  const acc = header.parentElement;
+  acc.classList.toggle('open');
+}
+
+// QUIZ DATA
+const questions = [
+  { q: "Which enzymes are absent in humans, making omega-3 and omega-6 fatty acids essential?", opts: ["Δ9 and Δ11 desaturases", "Δ12 and Δ15 desaturases", "Δ4 and Δ6 desaturases", "Phospholipase A₂ and B"], ans: 1, exp: "Humans lack Δ12 and Δ15 desaturases — these would insert double bonds at the n-6 and n-3 positions respectively. Without them, Linoleic Acid and ALA cannot be synthesised." },
+  { q: "What is the diagnostic marker for EFA deficiency?", opts: ["Plasma DHA levels below 1%", "Triene:Tetraene (Mead acid:AA) ratio > 0.2", "Omega-3 index < 4%", "Serum linoleic acid < 5 mg/dl"], ans: 1, exp: "When omega-3 and omega-6 are depleted, omega-9 pathway activates producing Mead acid (eicosatrienoic acid, 20:3n-9). A plasma triene:tetraene ratio > 0.2 indicates EFA deficiency." },
+  { q: "Eicosanoids are derived primarily from which fatty acid?", opts: ["Docosahexaenoic acid (DHA)", "Linoleic acid (LA)", "Arachidonic acid (AA)", "Alpha-linolenic acid (ALA)"], ans: 2, exp: "Arachidonic acid (AA, 20:4n-6) is the primary precursor of eicosanoids. It's released from membrane phospholipids at the C2 position by Phospholipase A₂." },
+  { q: "Aspirin reduces fever by which mechanism?", opts: ["Blocking Phospholipase A₂", "Irreversibly blocking COX enzymes → preventing PG synthesis in hypothalamus", "Blocking leukotriene receptors", "Inhibiting HMG-CoA reductase"], ans: 1, exp: "Pyrogens activate hypothalamic PG synthesis → fever. Aspirin irreversibly acetylates COX-1 and COX-2, blocking PG synthesis, thus working as an antipyretic." },
+  { q: "Which ketone body is formed by spontaneous non-enzymatic decarboxylation?", opts: ["β-Hydroxybutyrate", "Acetoacetate", "Acetone", "Malonyl-CoA"], ans: 2, exp: "Acetone is formed from acetoacetate by spontaneous decarboxylation — NO enzyme is required. This is why it cannot be efficiently metabolised and is breathed out (fruity breath) or excreted in urine." },
+  { q: "Where does ketogenesis occur?", opts: ["Liver cytoplasm only", "All tissues including muscle and brain", "Liver mitochondria only", "Extrahepatic tissues"], ans: 2, exp: "Ketogenesis occurs exclusively in liver mitochondria. The liver PRODUCES ketone bodies but cannot utilise them. Extrahepatic tissues (muscle, brain, kidney, heart) consume them." },
+  { q: "What is the major route of ketone body formation?", opts: ["Direct deacylation of acetoacetyl-CoA", "HMG-CoA pathway via HMG-CoA Synthase and HMG-CoA Lyase", "Beta-oxidation terminal step", "Glycerol-3-phosphate pathway"], ans: 1, exp: "The HMG-CoA pathway is the MAJOR route: Acetoacetyl-CoA + Acetyl-CoA → HMG-CoA (by HMG-CoA Synthase) → Acetoacetate + Acetyl-CoA (by HMG-CoA Lyase). Both enzymes are mitochondrial." },
+  { q: "The rate-limiting enzyme in fatty acid synthesis is:", opts: ["Fatty Acid Synthase (FAS)", "Acetyl-CoA Carboxylase (ACC)", "Thiolase", "HMG-CoA Reductase"], ans: 1, exp: "ACC is the ONLY regulated enzyme in FA synthesis. It converts Acetyl-CoA → Malonyl-CoA. Activated by citrate and insulin; inhibited by palmitoyl-CoA and glucagon." },
+  { q: "Which distinguishes Kwashiorkor from Marasmus?", opts: ["Stunted growth", "Grossly emaciated 'little monkey' face", "Pitting oedema + hypoalbuminaemia + flag sign in hair", "Age under 1 year"], ans: 2, exp: "Kwashiorkor's hallmarks are: pitting oedema (due to low albumin/oncotic pressure), hypoalbuminaemia (albumin ↓ markedly), and flag sign (alternating pigmented/depigmented hair bands due to episodic protein deficiency)." },
+  { q: "Leptin resistance in obesity is analogous to:", opts: ["EFA deficiency", "Insulin resistance in Type 2 Diabetes", "Ketoacidosis in Type 1 DM", "Hypothyroidism"], ans: 1, exp: "Obese people have very HIGH leptin levels but their receptors don't respond — just like Type 2 DM patients have high insulin but insulin resistance. The signal is there; the receiver is broken." },
+  { q: "TXA₂ and PGI₂ have what relationship?", opts: ["Synergistic — both promote platelet aggregation", "Antagonistic — TXA₂ promotes clotting; PGI₂ prevents it", "Both are produced in platelets", "PGI₂ promotes vasoconstriction"], ans: 1, exp: "TXA₂ (from platelets) causes vasoconstriction + platelet aggregation. PGI₂/Prostacyclin (from vessel walls) causes vasodilation + inhibits platelet aggregation. They are physiological antagonists — balance is key for haemostasis." },
+  { q: "The newborn brain's cholesterol synthesis efficiency compared to liver is:", opts: ["0 — it cannot synthesise cholesterol", "Equal to liver (100)", "Higher (185) — needed for myelination", "Lower (31)"], ans: 2, exp: "The newborn brain (efficiency 185) is MORE efficient than the liver (100) at cholesterol synthesis. This cholesterol is essential for myelin sheath formation. The adult brain, however, cannot synthesise cholesterol at all (efficiency = 0)." }
+];
+
+let quizAnswered = [];
+let quizScore = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  quizAnswered = new Array(questions.length).fill(false);
+  quizScore = 0;
+  questions.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = `
+      <div class="quiz-q"><span class="qnum">Q${i+1}</span>${q.q}</div>
+      <div class="quiz-options">
+        ${q.opts.map((o, j) => `<button class="quiz-opt" onclick="answerQ(${i},${j},this)">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}
+      </div>
+      <div class="quiz-explanation" id="exp-${i}">💡 ${q.exp}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function answerQ(qi, optIdx, btn) {
+  if (quizAnswered[qi]) return;
+  quizAnswered[qi] = true;
+  const correct = questions[qi].ans;
+  const opts = btn.parentElement.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.disabled = true);
+  opts[correct].classList.add('correct');
+  if (optIdx !== correct) btn.classList.add('wrong');
+  else quizScore++;
+  document.getElementById('exp-' + qi).style.display = 'block';
+  if (quizAnswered.every(Boolean)) {
+    const sc = document.getElementById('quiz-score');
+    sc.style.display = 'block';
+    const pct = Math.round(quizScore/questions.length*100);
+    sc.innerHTML = `🎯 Score: ${quizScore}/${questions.length} (${pct}%) ${pct>=80?'🔥 Excellent! You are CA ready!':pct>=60?'📚 Good — review the ones you missed!':'💪 Keep studying — you will get there!'}`;
+  }
+}
+
+buildQuiz();
+
+// FLASHCARDS
+const cards = [
+  { q: "What does PUFA stand for and what makes a fatty acid 'polyunsaturated'?", a: "Polyunsaturated Fatty Acid. It has MORE than one double bond in its carbon chain. Each double bond creates a 'kink' making the molecule fluid at room temperature (like fish oil)." },
+  { q: "Why are Linoleic Acid and Alpha-Linolenic Acid called 'essential' fatty acids?", a: "Because humans CANNOT synthesise them. We lack Δ12 and Δ15 desaturase enzymes needed to insert double bonds at the n-6 and n-3 positions. They MUST be obtained from diet." },
+  { q: "Name the omega-6 and omega-3 parent essential fatty acids with their shorthand notation.", a: "Omega-6: Linoleic Acid (LA, 18:2n-6)\nOmega-3: Alpha-Linolenic Acid (ALA, 18:3n-3)" },
+  { q: "What is the Omega-3 index and what are its risk cut-offs?", a: "EPA+DHA as % of total RBC membrane fatty acids.\n>8% = Low cardiovascular risk\n4–8% = Intermediate risk\n<4% = HIGH risk" },
+  { q: "What biochemical ratio confirms EFA deficiency, and why does it rise?", a: "Triene:Tetraene ratio (Mead acid : Arachidonic acid) > 0.2. When omega-3 and omega-6 are depleted, omega-9 pathway activates → Mead acid (20:3n-9) accumulates." },
+  { q: "Name the four classes of eicosanoids.", a: "1. Prostaglandins (PG) — pain, fever, inflammation, uterine contraction\n2. Thromboxanes (TXA₂) — platelet aggregation + vasoconstriction\n3. Prostacyclin (PGI₂) — opposes TXA₂\n4. Leukotrienes (LT) — bronchoconstriction, allergy" },
+  { q: "How does Aspirin reduce pain AND fever AND prevent clots? (Three uses, one mechanism)", a: "Aspirin IRREVERSIBLY acetylates COX-1 and COX-2.\n→ Reduces PGs = less pain and inflammation\n→ Reduces hypothalamic PGs = less fever\n→ LOW-dose specifically inhibits platelet TXA₂ = prevents clotting" },
+  { q: "Why do NSAIDs cause stomach ulcers?", a: "PGs normally INHIBIT HCl secretion and PROMOTE mucus secretion in the stomach. When NSAIDs block PGs → more HCl + less protective mucus → gastric mucosal damage → ulcers." },
+  { q: "Name the 3 ketone bodies and state which is formed non-enzymatically.", a: "1. Acetoacetate (first formed, parent)\n2. β-Hydroxybutyrate (predominant in blood/urine)\n3. Acetone — formed by SPONTANEOUS non-enzymatic decarboxylation of acetoacetate." },
+  { q: "What are the two HMG-CoA pools and what does each produce?", a: "MITOCHONDRIAL HMG-CoA Synthase + HMG-CoA Lyase → KETONE BODIES\nCYTOSOLIC HMG-CoA Synthase + HMG-CoA Reductase → CHOLESTEROL (Statins block here!)" },
+  { q: "How does Malonyl-CoA regulate ketogenesis?", a: "Malonyl-CoA inhibits CPT-I (the gate that lets fatty acids into mitochondria).\nFed state: High Malonyl-CoA → CPT-I blocked → no β-oxidation → no ketones\nFasting/DM: Malonyl-CoA falls → CPT-I open → fatty acids enter → β-oxidation → ketones" },
+  { q: "What percentage of energy comes from ketones in the brain after 40 days of fasting?", a: "80%! (Overnight fast = 20%, 8-day fast = 60%, 40-day fast = 80%). This is why humans can survive prolonged starvation — the brain adapts to run on ketones." },
+  { q: "What is the only regulated enzyme in fatty acid synthesis? How is it regulated?", a: "Acetyl-CoA Carboxylase (ACC). Activated by citrate (allosteric) and insulin (dephosphorylation). Inhibited by palmitoyl-CoA (product) and glucagon/epinephrine (phosphorylation)." },
+  { q: "What is the end product of cytoplasmic fatty acid synthesis and at what size does it stop?", a: "Palmitate (16-carbon saturated fatty acid). The FAS complex stops at 16C. Further elongation occurs in the ER (elongases). Further desaturation also occurs in the ER (desaturases)." },
+  { q: "Differentiate Marasmus from Kwashiorkor in THREE key features.", a: "Marasmus: Total calorie deficiency | Severely emaciated 'little monkey' | NO oedema\nKwashiorkor: Protein deficiency (adequate calories) | Bloated with pitting oedema | Hypoalbuminaemia + Flag sign hair" },
+  { q: "Why does Kwashiorkor cause oedema but Marasmus does not?", a: "In Kwashiorkor, protein deficiency → low albumin synthesis → low plasma oncotic pressure → water leaks from vessels into interstitium → pitting oedema. Marasmus affects calories not proteins, so albumin is maintained (relatively)." },
+  { q: "What is the Flag Sign and in which condition does it occur?", a: "Flag sign = alternating dark/light bands in hair seen in Kwashiorkor. Occurs because protein is intermittently available — when protein is available, hair pigments normally (dark); when deficient, hair grows pale/depigmented." },
+  { q: "What is Leptin, where is it made, and what is leptin resistance?", a: "Leptin = 16 kDa protein from adipocytes. Circulates proportional to body fat → acts on hypothalamus → reduces appetite + increases energy expenditure.\nLeptin resistance: Obese people have HIGH leptin but CANNOT respond to it (receptor dysfunction) — like insulin resistance in T2DM." },
+  { q: "How does Adiponectin differ from Leptin in obesity?", a: "Adiponectin is INVERSELY correlated with body fat — lower adiponectin = more obesity. It is PROTECTIVE: increases glucose uptake, beta-oxidation, TG clearance, insulin sensitivity, and reduces atherosclerosis. In obesity, adiponectin falls." },
+  { q: "Name 5 diseases associated with obesity.", a: "1. Type 2 Diabetes Mellitus\n2. Hypertension + Atherosclerosis + Coronary artery disease\n3. Fatty liver (MASLD), Cholelithiasis\n4. Gout (hyperuricaemia)\n5. Pickwickian Syndrome (Obesity-Hypoventilation Syndrome)" }
+];
+
+let currentCard = 0;
+let isFlipped = false;
+
+function updateCard() {
+  const c = cards[currentCard];
+  document.getElementById('fc-question').textContent = c.q;
+  document.getElementById('fc-answer').textContent = c.a;
+  document.getElementById('fc-progress').textContent = `Card ${currentCard + 1} of ${cards.length}`;
+  const fc = document.getElementById('flashcard');
+  fc.classList.remove('flipped');
+  isFlipped = false;
+}
+
+function flipCard() {
+  const fc = document.getElementById('flashcard');
+  fc.classList.toggle('flipped');
+  isFlipped = !isFlipped;
+}
+
+function nextCard() {
+  currentCard = (currentCard + 1) % cards.length;
+  updateCard();
+}
+
+function prevCard() {
+  currentCard = (currentCard - 1 + cards.length) % cards.length;
+  updateCard();
+}
+
+updateCard();
+</script>
+</body>
+</html>
